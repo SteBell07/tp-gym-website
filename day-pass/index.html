@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Day Pass | Transform Physiques Gym</title>
+  <meta name="description" content="Claim a free day pass to Transform Physiques Gym, Barrow's only premium training facility, fully equipped with Panatta.">
+  <meta name="theme-color" content="#0B0B0B">
+
+  <meta property="og:title" content="Claim a free day pass | Transform Physiques Gym">
+  <meta property="og:description" content="Train for a day, on us, at Barrow's only premium training facility.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.transformphysiquesgym.co.uk/images/hero.jpg">
+  <meta property="og:url" content="https://www.transformphysiquesgym.co.uk/day-pass/">
+
+  <link rel="icon" href="../images/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="../images/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="day-pass-page">
+  <a class="skip-link" href="#claim">Skip to the form</a>
+
+  <!-- ===== HEADER (logo only: this page is for one job) ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo logo-img" href="../index.html"><img src="../images/logo-header.png" alt="Transform Physiques Gym, home" width="240" height="240"></a>
+      <a class="header-link" href="../index.html">Visit our website</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== OFFER + FORM ===== -->
+    <section class="day-pass bg-photo" data-bg="../images/gallery/full/img_5693.jpg">
+      <div class="container day-pass-grid">
+
+        <div class="day-pass-intro">
+          <span class="eyebrow">Free day pass</span>
+          <h1>Train with us for a day, <em>on us.</em></h1>
+          <p class="day-pass-lead">Claim a free day pass to Barrow's only premium training facility. Fill in your details, then show your pass to a member of staff when you come in.</p>
+          <p class="day-pass-eligibility">For anyone who hasn't trained at Transform Physiques in the past 12 months.</p>
+
+          <ul class="day-pass-perks">
+            <li>A full Panatta strength floor</li>
+            <li>Woodway treadmills and Concept2 ergs</li>
+            <li>A full range of HYROX equipment</li>
+            <li>Voted best gym in South Cumbria 2025</li>
+          </ul>
+        </div>
+
+        <div class="day-pass-card" id="claim">
+          <!-- Where sign-ups are sent is set in js/day-pass.js -->
+          <form class="day-pass-form" novalidate>
+            <h2>Claim your free day pass</h2>
+
+            <div class="field">
+              <label for="dp-name">Full name</label>
+              <input id="dp-name" name="name" type="text" autocomplete="name" required maxlength="100">
+              <p class="field-error" id="dp-name-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="dp-email">Email address</label>
+              <input id="dp-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="150">
+              <p class="field-error" id="dp-email-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="dp-phone">Phone number</label>
+              <input id="dp-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20">
+              <p class="field-error" id="dp-phone-error"></p>
+            </div>
+
+            <label class="check check-required">
+              <input type="checkbox" name="eligible" required aria-describedby="dp-eligible-error">
+              <span>I haven't trained at Transform Physiques in the past 12 months</span>
+            </label>
+            <p class="field-error check-error" id="dp-eligible-error"></p>
+
+            <label class="check">
+              <input type="checkbox" name="marketing">
+              <span>Keep me posted about offers and events at Transform Physiques (optional)</span>
+            </label>
+
+            <!-- Spam trap: hidden from people, bots fill it in -->
+            <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <button class="btn btn-lg day-pass-submit" type="submit">Claim my free day pass</button>
+
+            <p class="form-status" role="status" aria-live="polite"></p>
+
+            <p class="privacy-note">We'll only use your details for your day pass, and to send you offers only if you've ticked the box. We never share them.</p>
+          </form>
+
+          <!-- ===== THANK YOU + PASS (shown after they claim) ===== -->
+          <div class="day-pass-done" hidden>
+            <p class="done-message"><strong>Thanks, we've received your details.</strong> Screenshot this pass and show it to a member of staff when you come in.</p>
+
+            <div class="pass">
+              <div class="pass-top">
+                <img src="../images/logo-header.png" alt="" width="240" height="240">
+                <div>
+                  <p class="pass-gym">Transform Physiques Gym</p>
+                  <p class="pass-title">Free day pass</p>
+                </div>
+              </div>
+              <p class="pass-label">Name</p>
+              <p class="pass-name"></p>
+              <div class="pass-details">
+                <div>
+                  <p class="pass-label">Pass code</p>
+                  <p class="pass-code"></p>
+                </div>
+                <div>
+                  <p class="pass-label">Claimed</p>
+                  <p class="pass-date"></p>
+                </div>
+              </div>
+              <p class="pass-foot">Valid for one free visit. Show this to a member of staff.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="../index.html">TP <span>GYM</span></a>
+          <p>Transform Physiques Gym. A gym for all abilities.</p>
+        </div>
+        <div>
+          <h4>Find us</h4>
+          <address><a data-maps href="#">Walney Rd, Barrow-in-Furness LA14&nbsp;5UT</a></address>
+        </div>
+        <div>
+          <h4>Opening hours</h4>
+          <p>Open 24/7 for members</p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-contact">
+            <li><a href="tel:+441229877892">01229 877892</a></li>
+            <li><a data-instagram href="#">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; <span id="year">2026</span> Transform Physiques Gym
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/day-pass.js"></script>
+</body>
+</html>

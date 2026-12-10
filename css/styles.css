@@ -776,6 +776,258 @@ body.lightbox-open { overflow: hidden; }
   font-weight: 600;
 }
 
+/* ---------- Free day pass landing page ---------- */
+
+.header-link {
+  margin-left: auto;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--white);
+}
+.header-link:hover { color: var(--yellow); text-decoration: none; }
+
+.day-pass {
+  padding: calc(var(--header-h) + 36px) 0 64px;
+}
+.day-pass-grid {
+  display: grid;
+  gap: 32px;
+  align-items: start;
+}
+.day-pass-intro h1 {
+  font-size: clamp(2.2rem, 9vw, 3.8rem);
+  max-width: 13ch;
+  margin-bottom: 18px;
+}
+.day-pass-intro h1 em {
+  font-style: normal;
+  color: var(--yellow);
+}
+.day-pass-lead {
+  font-size: 1.1rem;
+  max-width: 42ch;
+  margin: 0 0 22px;
+}
+.day-pass-perks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.day-pass-perks li {
+  position: relative;
+  padding-left: 30px;
+  color: var(--white);
+}
+.day-pass-perks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35em;
+  width: 16px;
+  height: 9px;
+  border-left: 3px solid var(--yellow);
+  border-bottom: 3px solid var(--yellow);
+  transform: rotate(-45deg);
+}
+
+.day-pass-card {
+  background: rgba(30, 30, 30, 0.96);
+  border-top: 3px solid var(--yellow);
+  border-radius: 6px;
+  padding: 28px 22px 26px;
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+.day-pass-card h2 {
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+}
+
+.field { margin-bottom: 16px; }
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--white);
+}
+.field input {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--white);
+  background: var(--black);
+  border: 1px solid #3a3a3a;
+  border-radius: 4px;
+  padding: 13px 14px;
+}
+.field input:focus {
+  outline: none;
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 3px rgba(255, 210, 0, 0.25);
+}
+.field input[aria-invalid="true"] { border-color: #ff6b6b; }
+.field-error {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: #ff8a8a;
+}
+.field-error:empty { display: none; }
+
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 4px 0 22px;
+  font-size: 0.95rem;
+  color: var(--text);
+  cursor: pointer;
+}
+.check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--yellow);
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.day-pass-submit {
+  width: 100%;
+  cursor: pointer;
+  font-size: 1.05rem;
+}
+.day-pass-submit:disabled { opacity: 0.7; cursor: wait; }
+
+.form-status {
+  margin: 14px 0 0;
+  font-size: 0.95rem;
+}
+.form-status:empty { display: none; }
+.form-status.is-error { color: #ff8a8a; }
+
+.privacy-note {
+  margin: 16px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.day-pass-eligibility {
+  margin: -8px 0 22px;
+  padding-left: 12px;
+  border-left: 3px solid var(--yellow);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.check-required { margin-bottom: 6px; color: var(--white); }
+.check-error { margin: 0 0 14px 30px; }
+.check-required + .check-error:empty + .check { margin-top: 14px; }
+
+/* ----- After claiming: the pass ----- */
+
+.pass-claimed .day-pass-intro { display: none; }
+.pass-claimed .day-pass-grid {
+  grid-template-columns: 1fr;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.pass-claimed .day-pass { padding: calc(var(--header-h) + 14px) 0 40px; }
+.pass-claimed .day-pass-card { padding: 18px 16px 16px; }
+
+.day-pass-done:focus { outline: none; }
+.done-message {
+  margin: 0 0 14px;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+.done-message strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  color: var(--yellow);
+}
+
+.pass {
+  background: var(--yellow);
+  color: var(--black);
+  border-radius: 14px;
+  padding: 18px 20px 14px;
+}
+.pass p { margin: 0; }
+.pass-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 2px dashed rgba(11, 11, 11, 0.35);
+}
+.pass-top img {
+  width: 48px;
+  height: 48px;
+  flex: none;
+}
+.pass-gym {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.pass-title {
+  font-family: var(--font-head);
+  font-weight: 900;
+  font-size: 1.5rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.pass-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.pass-name {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  margin-bottom: 10px !important;
+  overflow-wrap: anywhere;
+}
+.pass-details {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  column-gap: 32px;
+  row-gap: 8px;
+  margin-bottom: 12px;
+}
+.pass-code,
+.pass-date {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+.pass-code,
+.pass-date { white-space: nowrap; }
+.pass-code { letter-spacing: 0.04em; }
+.pass-foot {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding-top: 10px;
+  border-top: 2px dashed rgba(11, 11, 11, 0.35);
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
@@ -863,6 +1115,10 @@ body.lightbox-open { overflow: hidden; }
 
   .header-inner { justify-content: flex-start; gap: 40px; }
   .logo-img img { height: 60px; }
+
+  .day-pass { padding: calc(var(--header-h) + 64px) 0 96px; }
+  .day-pass-grid { grid-template-columns: 1.1fr 1fr; gap: 56px; }
+  .day-pass-card { padding: 34px 32px 30px; }
   .header-actions { margin-left: auto; }
 
   .main-nav,
