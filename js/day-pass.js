@@ -1,14 +1,12 @@
 /* =========================================================
    FREE DAY PASS FORM — where sign-ups are emailed.
 
-   Each sign-up is emailed to this address by FormSubmit
-   (formsubmit.co, free, no account). The very first sign-up
-   triggers one "Activate Form" email to this address: click
-   the button in it once, and every sign-up after that arrives.
-   To change the address, change it here (it needs activating
-   again the same way).
+   Each sign-up is emailed to tpgym2021@gmail.com by Web3Forms
+   (web3forms.com, free). The address is set in that Web3Forms
+   account (sign in at app.web3forms.com with tpgym2021@gmail.com),
+   not here. This key is public and is meant to be in the page.
    ========================================================= */
-var DAY_PASS_EMAIL = "b17ady@gmail.com";
+var WEB3FORMS_ACCESS_KEY = "4f35f907-9492-4de3-a7e7-08f30f87f62d";
 
 (function () {
   var form = document.querySelector(".day-pass-form");
@@ -111,15 +109,15 @@ var DAY_PASS_EMAIL = "b17ady@gmail.com";
     // Bots tick the hidden box; quietly pretend it worked
     if (form.elements.botcheck.checked) { finish(name, code); return; }
 
-    if (!DAY_PASS_EMAIL) {
+    if (!WEB3FORMS_ACCESS_KEY) {
       showError("Sorry, sign-ups aren't switched on yet. Please call us on 01229 877892 to claim your day pass.");
       return;
     }
 
     var payload = {
-      _subject: "Free day pass claim: " + name + " (" + code + ")",
-      _template: "table",
-      _captcha: "false",
+      access_key: WEB3FORMS_ACCESS_KEY,
+      from_name: "TP Gym website",
+      subject: "Free day pass claim: " + name + " (" + code + ")",
       name: name,
       email: form.elements.email.value.trim(),
       phone: form.elements.phone.value.trim(),
@@ -127,7 +125,7 @@ var DAY_PASS_EMAIL = "b17ady@gmail.com";
       "Not trained here in the past 12 months": "Confirmed",
       "Happy to receive offers": form.elements.marketing.checked ? "Yes" : "No",
       "Came from": source,
-      _honey: ""
+      botcheck: false
     };
 
     button.disabled = true;
@@ -136,7 +134,7 @@ var DAY_PASS_EMAIL = "b17ady@gmail.com";
     var controller = "AbortController" in window ? new AbortController() : null;
     var timer = controller && setTimeout(function () { controller.abort(); }, 15000);
 
-    fetch("https://formsubmit.co/ajax/" + encodeURIComponent(DAY_PASS_EMAIL), {
+    fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify(payload),
@@ -144,10 +142,7 @@ var DAY_PASS_EMAIL = "b17ady@gmail.com";
     })
       .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
       .then(function (r) {
-        var success = r.data && String(r.data.success) === "true";
-        // The very first sign-up only triggers the "Activate Form" email
-        var activating = r.data && /activat/i.test(r.data.message || "");
-        if (r.ok && (success || activating)) finish(name, code);
+        if (r.ok && r.data && r.data.success) finish(name, code);
         else throw new Error((r.data && r.data.message) || "Send failed");
       })
       .catch(function () {
