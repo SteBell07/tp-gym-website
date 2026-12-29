@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You're in: January Kickstart | Transform Physiques Gym</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F2A33">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0F2A33;color:#D3DEE2;font:400 1.0625rem/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:38rem;margin:0 auto;padding:clamp(2.5rem,9vw,5.5rem) 1.375rem 3rem}
+h1{margin:0;color:#fff;font-weight:850;font-size:clamp(2.75rem,13vw,4.5rem);line-height:1;letter-spacing:-.04em}
+.sub{margin:1rem 0 0;font-size:1.1875rem;color:#fff}
+h2{margin:0;color:#15191C;font-size:1.375rem;letter-spacing:-.02em}
+.card{background:#fff;color:#4B545A;border-radius:14px;padding:1.6rem 1.375rem;margin-top:2.25rem}
+ul{list-style:none;margin:.6rem 0 0;padding:0}li{padding:.75rem 0;border-top:1px solid #DDE2E4}li:first-child{border:0}
+li b{display:block;color:#15191C;font-weight:650}
+a{color:inherit}:focus-visible{outline:3px solid #FFD200;outline-offset:3px}
+footer{background:#0A1C22;color:#B8C6CB;font-size:.9375rem;padding:1.5rem;text-align:center}
+</style>
+<!-- META PIXEL: loads only after the visitor accepts cookies. To change the pixel, change the ID below. -->
+<style>
+.ck{position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:20;max-width:27rem;margin-inline:auto;background:#fff;color:#4B545A;border-radius:12px;padding:1rem 1.1rem;box-shadow:0 8px 32px rgba(0,0,0,.35);font-size:.875rem;line-height:1.45;text-align:left}
+.ck div{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.8rem}
+.ck button{min-height:2.75rem;border:1.5px solid #1B4552;border-radius:8px;background:#fff;color:#15191C;font:650 .9375rem Inter,system-ui,sans-serif;cursor:pointer}
+.ck-set{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:.4rem .5rem}
+</style>
+<script>
+(function(){
+  var ID='1191543220425796',KEY='tp-ads-cookies',ready=[],on=false;
+  function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function put(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+  function load(){
+    if(on)return;on=true;
+    if(!window.fbq){
+      !function(f,b,e,v,n,t,s){n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    }
+    fbq('set','autoConfig',false,ID);fbq('init',ID);fbq('track','PageView');
+    ready.forEach(function(f){f()});
+  }
+  function clear(){
+    ['_fbp','_fbc'].forEach(function(n){['',';domain=.transformphysiquesgym.co.uk'].forEach(function(d){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+d})});
+  }
+  function ask(){
+    if(document.querySelector('.ck'))return;
+    var b=document.createElement('section');b.className='ck';b.setAttribute('aria-label','Cookies');
+    b.innerHTML='<p>Can we use Facebook cookies? They show us which ads work and help Facebook show our ads to the right people. The page works the same either way.</p><div><button type="button" data-c="no">No thanks</button><button type="button" data-c="yes">Accept</button></div>';
+    b.addEventListener('click',function(e){
+      var c=e.target.getAttribute('data-c');if(!c)return;
+      put(c);b.remove();
+      if(c==='yes')load();else{clear();if(on)location.reload()}
+    });
+    document.body.appendChild(b);
+  }
+  window.TPpixel={onReady:function(f){on?f():ready.push(f)}};
+  if(get()==='yes')load();
+  document.addEventListener('DOMContentLoaded',function(){
+    if(!get())ask();
+    var s=document.querySelector('.ck-set');if(s)s.addEventListener('click',ask);
+  });
+})();
+</script>
+
+</head>
+<body>
+<main>
+  <h1>You're in.</h1>
+  <p class="sub">Your place on January Kickstart, the 6-week coached programme, is booked.</p>
+  <div class="card"><h2>What happens next</h2>
+    <ul>
+      <li><b>Start training now</b>Gym access is included from the day you sign up. Call us on <a href="tel:+441229877892">01229 877892</a> and we'll get you set up.</li>
+      <li><b>From Monday 4 January</b>You'll be let into the WhatsApp group, 7 days before we start.</li>
+      <li><b>Monday 11 January</b>The programme starts. It runs for six weeks, to Sunday 21 February.</li>
+    </ul>
+  </div>
+</main>
+<footer>Transform Physiques Gym, Unit G, Walney Road, Barrow-in-Furness, LA14 5UT<br><button type="button" class="ck-set">Cookie settings</button></footer>
+<script>
+// Counts the sale in Facebook once per Stripe checkout. Opening this page without paying counts nothing.
+(function(){
+  var m=/[?&]session_id=(cs_[A-Za-z0-9_]+)/.exec(location.search);if(!m)return;
+  var k='tp-sale-'+m[1];
+  TPpixel.onReady(function(){
+    try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}
+    fbq('track','Purchase',{value:197,currency:'GBP',content_name:'January Kickstart'},{eventID:m[1]});
+  });
+})();
+</script>
+</body>
+</html>

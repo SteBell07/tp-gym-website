@@ -66,16 +66,49 @@ window.KICKSTART = {
 <meta name="theme-color" content="#0F2A33">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFD200'/%3E%3Cpath d='M4 16h24M9 9v14M23 9v14' stroke='%230B0B0B' stroke-width='4'/%3E%3C/svg%3E">
 
-<!-- =====================================================================
-     2. META PIXEL PLACEHOLDER
-     Paste your full Meta Pixel base code between the two lines below.
-     The "Lead" event on every "Book your spot" button is already set up
-     at the bottom of this file. Do not add it again here.
-     UK cookie rules: the Pixel needs the visitor's consent before it loads.
-     ===================================================================== -->
-<!-- META PIXEL BASE CODE: START -->
+<!-- META PIXEL: loads only after the visitor accepts cookies. To change the pixel, change the ID below. -->
+<style>
+.ck{position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:20;max-width:27rem;margin-inline:auto;background:#fff;color:#4B545A;border-radius:12px;padding:1rem 1.1rem;box-shadow:0 8px 32px rgba(0,0,0,.35);font-size:.875rem;line-height:1.45;text-align:left}
+.ck div{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.8rem}
+.ck button{min-height:2.75rem;border:1.5px solid #1B4552;border-radius:8px;background:#fff;color:#15191C;font:650 .9375rem Inter,system-ui,sans-serif;cursor:pointer}
+.ck-set{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:.4rem .5rem}
+</style>
+<script>
+(function(){
+  var ID='1191543220425796',KEY='tp-ads-cookies',ready=[],on=false;
+  function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function put(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+  function load(){
+    if(on)return;on=true;
+    if(!window.fbq){
+      !function(f,b,e,v,n,t,s){n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    }
+    fbq('set','autoConfig',false,ID);fbq('init',ID);fbq('track','PageView');
+    ready.forEach(function(f){f()});
+  }
+  function clear(){
+    ['_fbp','_fbc'].forEach(function(n){['',';domain=.transformphysiquesgym.co.uk'].forEach(function(d){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+d})});
+  }
+  function ask(){
+    if(document.querySelector('.ck'))return;
+    var b=document.createElement('section');b.className='ck';b.setAttribute('aria-label','Cookies');
+    b.innerHTML='<p>Can we use Facebook cookies? They show us which ads work and help Facebook show our ads to the right people. The page works the same either way.</p><div><button type="button" data-c="no">No thanks</button><button type="button" data-c="yes">Accept</button></div>';
+    b.addEventListener('click',function(e){
+      var c=e.target.getAttribute('data-c');if(!c)return;
+      put(c);b.remove();
+      if(c==='yes')load();else{clear();if(on)location.reload()}
+    });
+    document.body.appendChild(b);
+  }
+  window.TPpixel={onReady:function(f){on?f():ready.push(f)}};
+  if(get()==='yes')load();
+  document.addEventListener('DOMContentLoaded',function(){
+    if(!get())ask();
+    var s=document.querySelector('.ck-set');if(s)s.addEventListener('click',ask);
+  });
+})();
+</script>
 
-<!-- META PIXEL BASE CODE: END -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -308,6 +341,7 @@ footer a{display:inline-block;padding:.4rem .5rem}
 
 <footer><div class="wrap">Transform Physiques Gym, Unit G, Walney Road, Barrow-in-Furness, LA14 5UT<br>
   <a href="tel:+441229877892">01229 877892</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Transform+Physiques+Gym+Walney+Road+Barrow-in-Furness+LA14+5UT">Get directions</a>
+  <button type="button" class="ck-set">Cookie settings</button>
   <!-- Add your privacy policy and terms links here -->
 </div></footer>
 
