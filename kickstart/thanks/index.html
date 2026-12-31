@@ -70,7 +70,7 @@ footer{background:#0A1C22;color:#B8C6CB;font-size:.9375rem;padding:1.5rem;text-a
   <p class="sub">Your place on January Kickstart, the 6-week coached programme, is booked.</p>
   <div class="card"><h2>What happens next</h2>
     <ul>
-      <li><b>Start training now</b>Gym access is included from today. <a target="_blank" rel="noopener" href="https://ig.me/m/transformphysiques_gym">Message the gym on Instagram</a> (@transformphysiques_gym) and we'll get you signed up.</li>
+      <li id="access"><b>Start training now</b>Gym access is included from today. <a target="_blank" rel="noopener" href="https://ig.me/m/transformphysiques_gym">Message the gym on Instagram</a> (@transformphysiques_gym) and we'll get you signed up.</li>
       <li><b>From Monday 4 January</b>You'll be let into the WhatsApp group, 7 days before we start.</li>
       <li><b>Monday 11 January</b>The programme starts. It runs for six weeks, to Sunday 21 February.</li>
     </ul>
@@ -80,11 +80,14 @@ footer{background:#0A1C22;color:#B8C6CB;font-size:.9375rem;padding:1.5rem;text-a
 <script>
 // Counts the sale in Facebook once per Stripe checkout. Opening this page without paying counts nothing.
 (function(){
+  // Members' £147 link adds member=1: they already have gym access, and the sale counts as £147
+  var member=/[?&]member=1(&|$)/.test(location.search);
+  if(member)document.getElementById('access').innerHTML='<b>Your gym access</b>Nothing to sort. Your membership carries on as normal.';
   var m=/[?&]session_id=(cs_[A-Za-z0-9_]+)/.exec(location.search);if(!m)return;
   var k='tp-sale-'+m[1];
   TPpixel.onReady(function(){
     try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}
-    fbq('track','Purchase',{value:197,currency:'GBP',content_name:'January Kickstart'},{eventID:m[1]});
+    fbq('track','Purchase',{value:member?147:197,currency:'GBP',content_name:'January Kickstart'},{eventID:m[1]});
   });
 })();
 </script>
